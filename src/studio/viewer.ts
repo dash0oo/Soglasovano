@@ -152,7 +152,7 @@ export function mountStudio(canvas: HTMLCanvasElement, overlay: HTMLDivElement, 
   async function load() {
     await document.fonts.load('128px Yellowtail').catch(() => {})
     const [studio, texture] = await Promise.all([createSet(),
-       new T.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}maps/visibility.png`).catch(() => null)])
+     new T.TextureLoader().loadAsync(`${import.meta.env.BASE_URL}maps/visibility.png`).catch(() => null)])
     if (expired) { disposeScene(studio.scene); texture?.dispose(); return }
     set = studio
     atlas = texture
