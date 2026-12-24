@@ -8,7 +8,7 @@ export async function createMaterials() {
   const loader = new T.TextureLoader()
   const textures = new Map<MapName, T.Texture>()
   await Promise.all(mapNames.map(async (name) => {
-    const map = await loader.loadAsync(`/maps/${name}.jpg`)
+ const map = await loader.loadAsync(`${import.meta.env.BASE_URL}maps/${name}.jpg`)
     map.wrapS = map.wrapT = T.RepeatWrapping
     map.anisotropy = 6
     textures.set(name, map)
